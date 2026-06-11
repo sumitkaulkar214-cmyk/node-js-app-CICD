@@ -2,27 +2,23 @@ pipeline {
     agent any
 
     stages {
-        stage('pull') {
+        stage('Checkout') {
             steps {
                 git branch: 'main', url: 'https://github.com/iamtruptimane/ChatBot-Deployment.git'
             }
         }
-    stages {
+
         stage('Build') {
             steps {
-                echo 'Building the project...'
+                echo 'Building your application...'
+                // Add your build commands here (e.g., sh 'npm run build' or sh './mvnw clean package')
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Testing the project...'
-            }
-        }
-
-        stage('Deploy') {
-            steps {
-                echo 'Deploying the project...'
+                echo 'Running tests...'
+                // Add your testing commands here (e.g., sh 'npm test')
             }
         }
     }
